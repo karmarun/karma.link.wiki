@@ -5,7 +5,7 @@
 
 ## Compatibility
 
-karma.link is compatible with Go 1.9+ and geth/Parity nodes running Ethereum Byzantium, although it should work with anything newer than Homestead.
+karma.link is compatible with Go 1.9+ and geth/Parity nodes running Ethereum Byzantium, although it should work with any version from Homestead up.
 
 ## Getting Started
 
