@@ -1,3 +1,12 @@
+## Reference
+
+- [Configuration](https://github.com/karmarun/karma.link/wiki/Configuration)
+- [JSON RPC API v1](https://github.com/karmarun/karma.link/wiki/JSON-RPC-API-v1)
+
+## Compatibility
+
+karma.link is compatible with Go 1.9+ and geth/Parity nodes running Ethereum Byzantium, although it should work with anything newer than Homestead.
+
 ## Getting Started
 
 In order to start using karma.link, write a smart contract and install `solc`, the
@@ -23,8 +32,3 @@ $ karma.link \
     --geth-rpc      "/path/to/geth.ipc" \ # might be an URL
     --fs-auth-dir   "/path/to/private_key_directory"
 ```
-
-## Reference
-
-- [Configuration](https://github.com/karmarun/karma.link/wiki/Configuration)
-- [JSON RPC API v1](https://github.com/karmarun/karma.link/wiki/JSON-RPC-API-v1)
