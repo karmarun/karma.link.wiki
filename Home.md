@@ -1,1 +1,2 @@
+- Configuration
 - [JSON RPC API v1](https://github.com/karmarun/karma.link/wiki/JSON-RPC-API-v1)
