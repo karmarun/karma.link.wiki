@@ -18,9 +18,9 @@ for authenticated procedures, a private key.
 Now you can start karma.link (see README for installation instructions) as follows:
 
 ```
-karma.link \
-    --combined-json "combined.json" \
-    --geth-rpc      "/path/to/geth.ipc" \
+$ karma.link \
+    --combined-json "/path/to/combined.json" \
+    --geth-rpc      "/path/to/geth.ipc" \ # might be an URL
     --fs-auth-dir   "/path/to/private_key_directory"
 ```
 
