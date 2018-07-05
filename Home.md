@@ -5,7 +5,7 @@ In order to start using karma.link, write a smart contract and install `solc`, t
 
 Compile your contract(s) using `solc` as follows:
 
-```
+```bash
 $ solc --combined-json 'ast,bin' *.sol > combined.json
 ```
 
@@ -17,7 +17,7 @@ for authenticated procedures, a private key.
 
 Now you can start karma.link (see README for installation instructions) as follows:
 
-```
+```bash
 $ karma.link \
     --combined-json "/path/to/combined.json" \
     --geth-rpc      "/path/to/geth.ipc" \ # might be an URL
