@@ -4,6 +4,7 @@ karma.link's JSON RPC API is exposed over HTTP on the address specified by comma
 
  - [v1.GetFiles](#v1getfiles)
  - [v1.GetContracts](#v1getcontracts)
+ - [v1.GetFile](#v1getfile)
 
 ## v1.GetFiles
 
@@ -56,6 +57,94 @@ Returns an array of strings indicating the names of all contracts defined in a p
         "TestInterface",
         "TestContract"
     ],
+    "error": null
+}
+```
+
+## v1.GetFile
+
+Retrieves all contract definitions in a file.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.GetFile",
+    "params": [
+        "Test.sol"
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": {
+        "TestContract": {
+            "kind": "contract",
+            "file": "Test.sol",
+            "name": "TestContract",
+            "parents": [
+                "subdir/ImportMe.sol:ImportMe"
+            ],
+            "natSpec": "",
+            "contractKind": "contract",
+            "api": {
+                "...": "..."
+            },
+            "types": {
+                "...": "..."
+            },
+            "binary": "..."
+        },
+        "TestExtension": {
+            "kind": "contract",
+            "file": "Test.sol",
+            "name": "TestExtension",
+            "parents": [
+                "Test.sol:TestInterface",
+                "Test.sol:TestContract",
+                "subdir/ImportMe.sol:ImportMe"
+            ],
+            "natSpec": "",
+            "contractKind": "contract",
+            "api": {
+                "...": "..."
+            },
+            "types": {},
+            "binary": "..."
+        },
+        "TestInterface": {
+            "kind": "contract",
+            "file": "Test.sol",
+            "name": "TestInterface",
+            "parents": [],
+            "natSpec": "",
+            "contractKind": "interface",
+            "api": {
+                "...": "..."
+            },
+            "types": {},
+            "binary": "0x"
+        },
+        "TestLibrary": {
+            "kind": "contract",
+            "file": "Test.sol",
+            "name": "TestLibrary",
+            "parents": [],
+            "natSpec": "",
+            "contractKind": "library",
+            "api": {
+                "...": "..."
+            },
+            "types": {
+                "...": "..."
+            },
+            "binary": "..."
+        }
+    },
     "error": null
 }
 ```
