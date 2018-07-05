@@ -1,2 +1,30 @@
+## Getting Started
+
+In order to start using karma.link, write a smart contract and install `solc`, the
+[Solidity compiler](http://solidity.readthedocs.io/en/latest/installing-solidity.html).
+
+Compile your contract(s) using `solc` as follows:
+
+```
+$ solc --combined-json 'ast,bin' *.sol > combined.json
+```
+
+This will produce a file named `combined.json` containing the AST and binary code of
+your Solidity project.
+
+You will also need the URL or IPC-path to a running geth RPC instance and,
+for authenticated procedures, a private key.
+
+Now you can start karma.link (see README for installation instructions) as follows:
+
+```
+karma.link \
+    --combined-json "combined.json" \
+    --geth-rpc      "/path/to/geth.ipc" \
+    --fs-auth-dir   "/path/to/private_key_directory"
+```
+
+## Reference
+
 - [Configuration](https://github.com/karmarun/karma.link/wiki/Configuration)
 - [JSON RPC API v1](https://github.com/karmarun/karma.link/wiki/JSON-RPC-API-v1)
