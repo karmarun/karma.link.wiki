@@ -539,6 +539,9 @@ The `mode` parameter is optional and can be `default`, `callOnly` or `transactio
 ```
 
 ### Example Response
+
+Note that `mix(int32[][])` returns `(int32[][], bytes, int64)`
+
 ```json
 {
     "id": 1,
