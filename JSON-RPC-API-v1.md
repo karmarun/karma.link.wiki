@@ -460,6 +460,8 @@ to other authenticated calls.
 Deploys a contract to Ethereum, returning a transaction receipt. The address of the deployed
 contract is the field `contractAddress` in the response.
 
+Parameters `gasLimit` and `gasPrice` are optional.
+
 ### Example Request
 ```json
 {
@@ -469,8 +471,8 @@ contract is the field `contractAddress` in the response.
         {
             "file": "Test.sol",
             "contract": "TestContract",
-            "gasLimit": 5000000, // optional
-            "gasPrice": 44000000000, // optional
+            "gasLimit": 5000000,
+            "gasPrice": 44000000000,
             "auth": {
                 "address": "0x86b9e45598287CdBb2ad11DfEBEb2b4D5dcE7265",
                 "secret":  "i+Rw7biYkvY5zFuWVAIX3FOWe8KQ6iiwg6Xi60ZAQIWOzZlji275AkBtARiXjRxykeD91MkDK5I9Xh0hxzjhzQ==",
@@ -511,6 +513,8 @@ The `mode` parameter is optional and can be `default`, `callOnly` or `transactio
  - `callOnly`: Never spends gas, any state changes won't be applied in the blockchain.
  - `transactionOnly`: Forces a transaction (spends gas), does not return the result of the call.
 
+Parameter `gasLimit` is also optional.
+
 ### Example Request
 ```json
 {
@@ -524,8 +528,8 @@ The `mode` parameter is optional and can be `default`, `callOnly` or `transactio
             "arguments": [
                 [[1,2,3],[4,5,6]]
             ],
-            "gasLimit": 5000000, // optional
-            "mode": "default", // optional
+            "gasLimit": 5000000,
+            "mode": "default",
             "target": "0x91bc62fb8f570d7b7f253fc7a787aafff5cb99f3",
             "auth": {
                 "address": "0x86b9e45598287CdBb2ad11DfEBEb2b4D5dcE7265",
