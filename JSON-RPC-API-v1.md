@@ -1,0 +1,27 @@
+karma.link's JSON RPC API is exposed over HTTP on the address specified by command line flag `--http-bind` (or environment variable `KARMA_HTTP_BIND`). It uses Go's [`rpc/jsonrpc`](https://golang.org/pkg/net/rpc/jsonrpc/) package internally and hence only supports version 1.0 of the JSON RPC standard.
+
+## v1.GetFiles
+
+Returns an array of strings representing the available file paths of managed smart contracts.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.GetFiles",
+    "params": [],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": [
+        "Test.sol",
+        "subdir/ImportMe.sol"
+    ],
+    "error": null
+}
+```
