@@ -25,3 +25,32 @@ Returns an array of strings representing the available file paths of managed sma
     "error": null
 }
 ```
+## v1.Getcontracts
+
+Returns an array of strings indicating the names of all contracts defined in a particular file.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.GetContracts",
+    "params": [
+        "Test.sol"
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": [
+        "TestLibrary",
+        "TestExtension",
+        "TestInterface",
+        "TestContract"
+    ],
+    "error": null
+}
+```
