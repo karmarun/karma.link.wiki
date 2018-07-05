@@ -11,6 +11,7 @@ Unauthenticated Procedures
  - [v1.GetType](#v1gettype)
  - [v1.GetOverloads](#v1getoverloads)
  - [v1.GetFunction](#v1getfunction)
+ - [v1.EncodeFunctionCall](#v1encodefunctioncall)
 
 Authenticated Procedures
 
@@ -369,12 +370,52 @@ Returns a particular function of a contract, given its signature.
 }
 ```
 
+
+## v1.EncodeFunctionCall
+
+ABI-encodes a solidity function invokation using JSON arguments.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.EncodeFunctionCall",
+    "params": [
+        {
+            "file": "Test.sol",
+            "contract": "TestContract",
+            "signature": "egal(uint32[][])",
+            "arguments": [
+                [
+                    [1, 2, 3],
+                    [4, 5],
+                    [6],
+                    []
+                ]
+            ]
+        }
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": "0xcce62e5d0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a00000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000",
+    "error": null
+}
+```
+
+
 ## v1.Authenticate
 
 Authenticate with a key provider. Providers / authenticators are pluggable and the structure of
 `credentials` varies depending on which one you use. The example below makes use of the default `auth/fs`
 authenticator, which reads private keys from a directory. The response structure of this call also
-depends on the authenticator used.
+depends on the authenticator used but is always some sort of "token", which you include in requests
+to other authenticated calls.
 
 ### Example Request
 ```json
