@@ -16,6 +16,8 @@ Unauthenticated Procedures
 Authenticated Procedures
 
  - [v1.Authenticate](#v1authenticate)
+ - [v1.CreateContract](#v1createcontract)
+ - [v1.DispatchFunctionCall](#v1dispatchfunctioncall)
 
 ## v1.GetFiles
 
@@ -42,6 +44,7 @@ Returns an array of strings representing the available file paths of managed sma
     "error": null
 }
 ```
+
 ## v1.GetContracts
 
 Returns an array of strings indicating the names of all contracts defined in a particular file.
@@ -447,6 +450,107 @@ to other authenticated calls.
         "address": "0x86b9e45598287CdBb2ad11DfEBEb2b4D5dcE7265",
         "secret":  "i+Rw7biYkvY5zFuWVAIX3FOWe8KQ6iiwg6Xi60ZAQIWOzZlji275AkBtARiXjRxykeD91MkDK5I9Xh0hxzjhzQ==",
         "expires": "2018-07-05T16:37:51+02:00"
+    },
+    "error": null
+}
+```
+
+## v1.CreateContract
+
+Deploys a contract to Ethereum, returning a transaction receipt. The address of the deployed
+contract is the field `contractAddress` in the response.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.CreateContract",
+    "params": [
+        {
+            "file": "Test.sol",
+            "contract": "TestContract",
+            "gasLimit": 5000000, // optional
+            "gasPrice": 44000000000, // optional
+            "auth": {
+                "address": "0x86b9e45598287CdBb2ad11DfEBEb2b4D5dcE7265",
+                "secret":  "i+Rw7biYkvY5zFuWVAIX3FOWe8KQ6iiwg6Xi60ZAQIWOzZlji275AkBtARiXjRxykeD91MkDK5I9Xh0hxzjhzQ==",
+                "expires": "2018-07-05T16:37:51+02:00"
+            }
+        }
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": {
+        "status": "0x1",
+        "transactionHash": "0x2f207bf941a5d92b360746fd8d3f792158e746118411dbd476be6e991607d7fb",
+        "blockHash": "0xfbd281a003f7ad2cbb72ae49c022d633a70c0c57bfda261cff618b758530ff8d",
+        "transactionIndex": "0x0",
+        "blockNumber": "0xcd",
+        "cumulativeGasUsed": "0x1b64e2",
+        "gasUsed": "0x1b64e2",
+        "contractAddress": "0x91bc62fb8f570d7b7f253fc7a787aafff5cb99f3",
+        "logs": []
+    },
+    "error": null
+}
+```
+
+## v1.DispatchFunctionCall
+
+Dispatches a function call to a smart contract, taking JSON arguments, encoding them on-the-fly and
+decoding the resulting ABI response back into JSON for you.
+
+The `mode` parameter is optional and can be `default`, `callOnly` or `transactionOnly`.
+ - `default`: Spends no gas if not necessary.
+ - `callOnly`: Never spends gas, any state changes won't be applied in the blockchain.
+ - `transactionOnly`: Forces a transaction (spends gas), does not return the result of the call.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.DispatchFunctionCall",
+    "params": [
+        {
+            "file": "Test.sol",
+            "contract": "TestContract",
+            "signature": "mix(int32[][])",
+            "arguments": [
+                [[1,2,3],[4,5,6]]
+            ],
+            "gasLimit": 5000000, // optional
+            "mode": "default", // optional
+            "target": "0x91bc62fb8f570d7b7f253fc7a787aafff5cb99f3",
+            "auth": {
+                "address": "0x86b9e45598287CdBb2ad11DfEBEb2b4D5dcE7265",
+                "secret":  "i+Rw7biYkvY5zFuWVAIX3FOWe8KQ6iiwg6Xi60ZAQIWOzZlji275AkBtARiXjRxykeD91MkDK5I9Xh0hxzjhzQ==",
+                "expires": "2018-07-05T16:37:51+02:00"
+            }
+        }
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": {
+        "result": [
+            [
+                [3, 2, 1],
+                [9, 8, 7]
+            ],
+            "Hello, world!",
+            -34
+        ]
     },
     "error": null
 }
