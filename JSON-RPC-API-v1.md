@@ -2,9 +2,19 @@ karma.link's JSON RPC API is exposed over HTTP on the address specified by comma
 
 ## Index
 
+Unauthenticated Procedures
+
  - [v1.GetFiles](#v1getfiles)
  - [v1.GetContracts](#v1getcontracts)
  - [v1.GetFile](#v1getfile)
+ - [v1.GetContract](#v1getcontract)
+ - [v1.GetType](#v1gettype)
+ - [v1.GetOverloads](#v1getoverloads)
+ - [v1.GetFunction](#v1getfunction)
+
+Authenticated Procedures
+
+ - [v1.Authenticate](#v1authenticate)
 
 ## v1.GetFiles
 
@@ -144,6 +154,258 @@ Retrieves all contract definitions in a file.
             },
             "binary": "..."
         }
+    },
+    "error": null
+}
+```
+
+## v1.GetContract
+
+Returns an individual contract definition from a file.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.GetContract",
+    "params": [
+        {
+            "file": "Test.sol",
+            "contract": "TestContract"
+        }
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": {
+        "kind": "contract",
+        "file": "Test.sol",
+        "name": "TestContract",
+        "parents": [
+            "subdir/ImportMe.sol:ImportMe"
+        ],
+        "natSpec": "",
+        "contractKind": "contract",
+        "api": {
+            "...": "..."
+        },
+        "types": {
+            "...": "..."
+        },
+        "binary": "..."
+    },
+    "error": null
+}
+```
+
+## v1.GetType
+
+Retrieves a named type definition (a struct or enum) from a contract.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.GetType",
+    "params": [
+        {
+            "file": "Test.sol",
+            "contract": "TestContract",
+            "type": "Bar"
+        }
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": {
+        "kind": "type",
+        "definition": {
+            "kind": "named",
+            "name": "Test.sol:TestContract.Bar",
+            "type": {
+                "kind": "struct",
+                "keys": [
+                    "bar"
+                ],
+                "types": [
+                    {
+                        "kind": "elementary",
+                        "name": "uint256"
+                    }
+                ]
+            }
+        }
+    },
+    "error": null
+}
+```
+
+## v1.GetOverloads
+
+Returns all overloads of a function name in a contract.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.GetOverloads",
+    "params": [
+        {
+            "file": "Test.sol",
+            "contract": "TestContract",
+            "function": "zap"
+        }
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": [
+        {
+            "kind": "function",
+            "signature": "zap()",
+            "fingerprint": "262d6152",
+            "name": "zap",
+            "natSpec": "",
+            "visibility": "external",
+            "inputs": [],
+            "outputs": [
+                {
+                    "kind": "type",
+                    "definition": {
+                        "kind": "elementary",
+                        "name": "uint16"
+                    }
+                },
+                {
+                    "kind": "type",
+                    "definition": {
+                        "kind": "elementary",
+                        "name": "uint16"
+                    }
+                }
+            ]
+        },
+        {
+            "kind": "function",
+            "signature": "zap(uint16)",
+            "fingerprint": "882822e8",
+            "name": "zap",
+            "natSpec": "",
+            "visibility": "external",
+            "inputs": [
+                {
+                    "kind": "type",
+                    "definition": {
+                        "kind": "elementary",
+                        "name": "uint16"
+                    }
+                }
+            ],
+            "outputs": []
+        }
+    ],
+    "error": null
+}
+```
+
+## v1.GetFunction
+
+Returns a particular function of a contract, given its signature.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.GetFunction",
+    "params": [
+        {
+            "file": "Test.sol",
+            "contract": "TestContract",
+            "signature": "zap(uint16)"
+        }
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": {
+        "kind": "function",
+        "signature": "zap(uint16)",
+        "fingerprint": "882822e8",
+        "name": "zap",
+        "natSpec": "",
+        "visibility": "external",
+        "inputs": [
+            {
+                "kind": "type",
+                "definition": {
+                    "kind": "elementary",
+                    "name": "uint16"
+                }
+            }
+        ],
+        "outputs": []
+    },
+    "error": null
+}
+```
+
+## v1.Authenticate
+
+Authenticate with a key provider. Providers / authenticators are pluggable and the structure of
+`credentials` varies depending on which one you use. The example below makes use of the default `auth/fs`
+authenticator, which reads private keys from a directory. The response structure of this call also
+depends on the authenticator used.
+
+### Example Request
+```json
+{
+    "jsonrpc": "1.0",
+    "method": "v1.Authenticate",
+    "params": [
+        {
+            "authenticator": "fs",
+            "credentials": {
+                "filepath": [
+                    "path",
+                    "to",
+                    "my.key"
+                ],
+                "passphrase": "my-secret-passphrase"
+            }
+        }
+    ],
+    "id": 1
+}
+```
+
+### Example Response
+```json
+{
+    "id": 1,
+    "result": {
+        "address": "0x86b9e45598287CdBb2ad11DfEBEb2b4D5dcE7265",
+        "secret":  "i+Rw7biYkvY5zFuWVAIX3FOWe8KQ6iiwg6Xi60ZAQIWOzZlji275AkBtARiXjRxykeD91MkDK5I9Xh0hxzjhzQ==",
+        "expires": "2018-07-05T16:37:51+02:00"
     },
     "error": null
 }
