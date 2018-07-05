@@ -1,4 +1,4 @@
-karma.link's can be configured through command-line flags and / or environment variables. For any given configuration item karma.link will first check if a matching environment variable is set. If so, it will use it as a default. Command line flags override defaults.
+karma.link can be configured through command-line flags and/or environment variables. For any given configuration item karma.link will first check if a matching environment variable is set. If so, it will use it as a default. Command line flags override defaults.
 
 ## HTTP Bind
 
