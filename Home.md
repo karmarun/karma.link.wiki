@@ -22,7 +22,7 @@ This will produce a file named `combined.json` containing the AST and binary cod
 your Solidity project.
 
 You will also need the URL or IPC-path to a running geth RPC instance and,
-for authenticated procedures, a private key.
+for authenticated procedures, a private key. See [running geth in dev mode](https://github.com/karmarun/karma.link/wiki/Running-geth-in-dev-mode).
 
 Now you can start karma.link (see README for installation instructions) as follows:
 
