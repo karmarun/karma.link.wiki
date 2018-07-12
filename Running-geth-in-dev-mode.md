@@ -9,7 +9,9 @@ geth \
 --dev
 ```
 
-This will start geth and print out some information. Pay attention to the following line:
+This will start geth, create a new private key (passphrase = "") in the directory specified in `--keystore` and print out some information.
+
+Pay attention to the following line in geth's output:
 
 ```
 INFO [07-12|17:46:13.745] IPC endpoint opened    url=/path/to/geth.ipc
