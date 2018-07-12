@@ -1,12 +1,12 @@
 To develop and test your smart contracts it's easiest to run a local geth node in "dev mode" and connect directly to its IPC pipe:
 
 ```bash
-    geth \
-    --nodiscover \
-    --maxpeers 0 \
-    --datadir  "/path/to/empty/directory" \
-    --keystore "/path/to/private-key/directory" \
-    --dev
+geth \
+--nodiscover \
+--maxpeers 0 \
+--datadir  "/path/to/empty/directory" \
+--keystore "/path/to/private-key/directory" \
+--dev
 ```
 
 This will start geth and print out some information. Pay attention to the following line:
