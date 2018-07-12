@@ -1,4 +1,7 @@
-karma.link's JSON RPC API is exposed over HTTP on the address specified by command line flag `--http-bind` (or environment variable `KARMA_HTTP_BIND`). It uses Go's [`rpc/jsonrpc`](https://golang.org/pkg/net/rpc/jsonrpc/) package internally and hence only supports version 1.0 of the JSON RPC standard.
+karma.link's JSON RPC API is exposed over HTTP on the address specified by command line flag `--http-bind`
+(or environment variable `KARMA_HTTP_BIND`, see [Configuration](https://github.com/karmarun/karma.link/wiki/Configuration)).
+It uses Go's [`rpc/jsonrpc`](https://golang.org/pkg/net/rpc/jsonrpc/) package internally and hence only supports version 1.0
+of the JSON RPC standard.
 
 ## Index
 
