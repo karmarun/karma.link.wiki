@@ -16,3 +16,7 @@ INFO [07-12|17:46:13.745] IPC endpoint opened    url=/path/to/geth.ipc
 ```
 
 Take note of `/path/to/geth.ipc` and use it as karma.link's `--geth-rpc` configuration flag.
+
+## Resetting the local chain
+
+In order to reset / wipe all local blockchain data, simply delete the data directory specified in geth's `--datadir` flag.
