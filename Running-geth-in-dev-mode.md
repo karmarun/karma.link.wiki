@@ -1,3 +1,5 @@
+If you don't have geth installed yet, [click here](https://www.ethereum.org/cli).
+
 To develop and test your smart contracts it's easiest to run a local geth node in "dev mode" and connect directly to its IPC pipe:
 
 ```bash
